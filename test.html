@@ -21,7 +21,7 @@ function setup() {
   <div class="note"><b>Please note:</b> the advertisement (Assistant Manager – Admin, approx. Rs. 154,000, MBA/BBA/MPA/MHRM or equivalent, 1st Div) does not publish a syllabus. The sections here combine general-knowledge and aptitude topics typical of such tests with management, HR, finance and procurement topics matching the required degrees. Treat it as practice, not an official paper.</div>
   <p>Select sections to practise (${total} questions in the bank, ${TIME_PER_Q}s per question, no negative marking):</p>
   <div id="secs">${Object.keys(SECTIONS).map(k => `<label class="c"><input type="checkbox" checked value="${esc(k)}"> ${esc(k)} <span class="tag">${SECTIONS[k].length} Qs</span></label>`).join('')}</div>
-  <label class="c">Questions per attempt: <select id="qcount" style="padding:6px;border-radius:6px"><option value="25">25 (random)</option><option value="50" selected>50 (random)</option><option value="75">75 (random)</option><option value="0">All selected</option></select> <small style="color:#5b6675">– a fresh random set, in random order, every attempt</small></label>
+  <label class="c">Questions per attempt: <select id="qcount" style="padding:6px;border-radius:6px"><option value="25">25 (random)</option><option value="50" selected>50 (random)</option><option value="75">75 (random)</option><option value="100">100 (random)</option><option value="0">All selected</option></select> <small style="color:#5b6675">– a fresh random set, in random order, every attempt</small></label>
   <div class="row"><button onclick="start()">Start Test</button>${me.role === 'admin' ? '<a class="btn warn" href="admin.html">Admin dashboard</a>' : ''}</div></div>${historyCard()}${DISCLAIMER}`;
 }
 function historyCard() {
