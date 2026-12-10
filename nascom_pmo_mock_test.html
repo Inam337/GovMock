@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Test Portal – Assistant Manager (Administration) SPS-08</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Segoe UI,Arial,sans-serif;margin:0;background:#f3f5f8;color:#1c2430}
+header{background:#0b5d3b;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+header h1{font-size:18px;margin:0}
+#timer{font-size:20px;font-weight:700;background:#fff;color:#0b5d3b;padding:4px 12px;border-radius:6px}
+main{max-width:1000px;margin:18px auto;padding:0 14px}
+.card{background:#fff;border-radius:10px;padding:20px;box-shadow:0 1px 4px #0002;margin-bottom:16px}
+button{cursor:pointer;border:0;border-radius:6px;padding:9px 16px;font-size:15px;background:#0b5d3b;color:#fff}
+button.sec{background:#e3e8ee;color:#1c2430}
+button.warn{background:#b8860b}
+button:disabled{opacity:.4;cursor:default}
+.opt{display:block;border:1px solid #cfd6df;border-radius:8px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.opt:hover{background:#f0f6f3}
+.opt.sel{border-color:#0b5d3b;background:#e2f3ea}
+.opt.ok{border-color:#1a8f4c;background:#d5f2e0}
+.opt.bad{border-color:#c0392b;background:#fbe0dc}
+#pal{display:flex;flex-wrap:wrap;gap:6px}
+#pal span{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#e3e8ee;cursor:pointer;font-size:13px}
+#pal .ans{background:#7bc99c}#pal .mk{background:#f0c24b}#pal .cur{outline:2px solid #0b5d3b}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tag{font-size:12px;background:#e3e8ee;border-radius:10px;padding:2px 9px;margin-right:6px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e1e5ea;padding:8px;text-align:left}
+.note{background:#fff7e0;border-left:4px solid #b8860b;padding:10px 14px;border-radius:4px;font-size:14px}
+label.c{display:block;margin:6px 0}
+.big{font-size:42px;font-weight:700;color:#0b5d3b}
+/* ---- Redesign: Pakistan green theme ---- */
+:root{--g:#01411C;--g2:#0b6b36;--gl:#e8f3ec;--gold:#c9a227}
+body{background:linear-gradient(180deg,#eef4f0 0,#f6f8f7 300px);font-family:"Segoe UI",Roboto,Arial,sans-serif}
+.flagbar{height:6px;background:linear-gradient(90deg,#fff 0 25%,var(--g) 25% 100%)}
+header{background:linear-gradient(120deg,var(--g),var(--g2));border-bottom:3px solid var(--gold);padding:12px 24px}
+.brand{display:flex;align-items:center;gap:14px}
+header h1{font-size:19px;letter-spacing:.3px}
+.sub{font-size:12.5px;opacity:.9;margin-top:2px}
+.hright{display:flex;align-items:center;gap:12px}
+#userchip{background:#ffffff22;border:1px solid #ffffff55;border-radius:20px;padding:5px 6px 5px 14px;font-size:13px}
+#userchip button{padding:3px 10px;font-size:12px;margin-left:8px;background:#fff;color:var(--g)}
+#timer{color:var(--g);border:2px solid var(--gold)}
+.card{border-top:3px solid var(--g2);box-shadow:0 2px 10px #01411c1a}
+h2,h3{color:var(--g)}
+button{background:var(--g2)}button:hover{background:var(--g)}
+button.sec{background:#e3e8ee}button.sec:hover{background:#d3dae3}
+button.warn{background:#b8860b}
+.opt.sel{border-color:var(--g2);background:var(--gl)}
+.big{color:var(--g)}
+th{background:var(--gl);color:var(--g)}
+.login{max-width:430px;margin:30px auto}
+.login .top{background:linear-gradient(120deg,var(--g),var(--g2));color:#fff;margin:-20px -20px 18px;padding:22px;text-align:center;border-radius:10px 10px 0 0}
+.login input{width:100%;padding:10px;margin:4px 0 12px;border:1px solid #bfc9d3;border-radius:6px;font-size:15px}
+.login label{font-size:13px;font-weight:600;color:#44505f}
+.err{background:#fde7e4;color:#a02818;padding:8px 12px;border-radius:6px;margin-bottom:10px;font-size:14px}
+.hint{background:var(--gl);border-radius:6px;padding:10px 12px;font-size:13px;margin-top:14px}
+.rep-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center}
+.rep-head h2{margin:0}
+.disc{font-size:12px;color:#5b6675;text-align:center;margin:20px 0}
+@media print{
+ header,.flagbar,button,.row,.noprint{display:none!important}
+ body{background:#fff}.card{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}
+ .printonly{display:block!important}
+}
+.printonly{display:none}
+.flagbar{position:sticky;top:0;z-index:101}
+header{position:sticky;top:6px;z-index:100;box-shadow:0 3px 10px #0004}
+#userchip{display:flex;align-items:center;gap:8px}
+#userchip[hidden]{display:none}
+.chipbtn{display:flex;align-items:center;gap:8px;cursor:pointer}
+.av{border-radius:50%;object-fit:cover;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;border:2px solid #fff;box-shadow:0 1px 4px #0005;flex:none}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sw{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #aab4c0}
+.sw.on{box-shadow:0 0 0 3px #c9a227}
+.scroll{max-height:340px;overflow-y:auto;border:1px solid #d5dce4;border-radius:8px}
+.scroll thead th{position:sticky;top:0;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.stats div{background:linear-gradient(135deg,#f2f8f4,#dcece3);border:1px solid #c5ddd0;border-radius:8px;padding:10px;text-align:center;font-size:13px;color:#44505f}
+.stats b{display:block;font-size:24px;color:#01411C}
+.best{background:linear-gradient(135deg,#fff6d6,#f3dc8a);border:1px solid #d4a82a;border-radius:8px;padding:10px 14px;margin:8px 0}
+tr.top1 td{background:#fff9e0;font-weight:600}
+/* ---- Gradient buttons ---- */
+button{background:linear-gradient(135deg,#12a055 0%,#0b6b36 50%,#01411C 100%);color:#fff;border:1px solid #01411C;box-shadow:0 2px 5px #01411c55,inset 0 1px 0 #ffffff44;text-shadow:0 1px 1px #0005;font-weight:600;transition:transform .12s,box-shadow .12s,filter .12s}
+button:hover{background:linear-gradient(135deg,#17b863 0%,#0d7a3f 50%,#025a27 100%);transform:translateY(-1px);box-shadow:0 4px 10px #01411c66,inset 0 1px 0 #ffffff55}
+button:active{transform:translateY(0);filter:brightness(.92)}
+button.sec{background:linear-gradient(135deg,#ffffff 0%,#e6ebf1 55%,#cfd7e1 100%);color:#1c2430;border:1px solid #b9c3cf;text-shadow:none;box-shadow:0 2px 4px #0002,inset 0 1px 0 #fff}
+button.sec:hover{background:linear-gradient(135deg,#ffffff 0%,#eef2f6 55%,#c2ccd8 100%)}
+button.warn{background:linear-gradient(135deg,#f3d66b 0%,#d4a82a 50%,#a57c0c 100%);border:1px solid #8a6808;color:#fff}
+button.warn:hover{background:linear-gradient(135deg,#f8e28a 0%,#dcb236 50%,#b58a14 100%)}
+#userchip button{background:linear-gradient(135deg,#ffffff,#d8e6dd);color:#01411C;text-shadow:none;border:1px solid #fff}
+button:disabled{filter:grayscale(.6);transform:none}
+#pal span{background:linear-gradient(135deg,#f5f7fa,#d6dde6);border:1px solid #bcc6d1;box-shadow:0 1px 2px #0002}
+#pal .ans{background:linear-gradient(135deg,#9be0b8,#3fae72);color:#fff;border-color:#2c8a58}
+#pal .mk{background:linear-gradient(135deg,#f7dd80,#d9a92b);color:#fff;border-color:#a57c0c}
+.opt{background:linear-gradient(135deg,#fff,#f4f7f9)}
+.opt.sel{background:linear-gradient(135deg,#e2f3ea,#c5e6d3)}
+.opt.ok{background:linear-gradient(135deg,#dff6e8,#bfe9d0)}
+.opt.bad{background:linear-gradient(135deg,#fde8e5,#f6c9c3)}
+</style>
+</head>
+<body>
+<div class="flagbar"></div>
+<header>
+  <div class="brand">
+    <svg width="72" height="48" viewBox="0 0 90 60" role="img" aria-label="Flag of Pakistan" style="border-radius:3px;box-shadow:0 0 0 1px #ffffff88,0 2px 6px #0006"><rect width="90" height="60" fill="#01411C"/><rect width="22.5" height="60" fill="#fff"/><circle cx="56" cy="30" r="17" fill="#fff"/><circle cx="61.5" cy="26.5" r="14.2" fill="#01411C"/><polygon points="69.70,14.32 69.46,19.46 74.18,21.50 69.22,22.86 68.74,27.99 65.91,23.69 60.89,24.82 64.11,20.80 61.48,16.37 66.30,18.19" fill="#fff"/></svg>
+    <div><h1>Public Sector Recruitment · Mock Test Portal</h1>
+    <div class="sub">Assistant Manager (Administration) · SPS-08 · Unofficial practice test</div></div>
+  </div>
+  <div class="hright"><span id="userchip" hidden></span><div id="timer" hidden>00:00</div></div>
+</header>
+<main id="app"></main>
+
+<script>
+// Each question: [text, CORRECT answer, wrong1, wrong2, wrong3]  (options are shuffled at run time)
+const SECTIONS = {
+"English":[
+["Choose the synonym of ABUNDANT:","Plentiful","Scarce","Rare","Limited"],
+["Choose the antonym of BENEVOLENT:","Malevolent","Generous","Kind","Charitable"],
+["Fill in the blank: Neither of the two candidates ___ present.","was","were","are","have been"],
+["A person who loves mankind and helps others is called a:","Philanthropist","Misanthrope","Egoist","Optimist"],
+["Fill in the blank: She is very good ___ mathematics.","at","in","on","for"],
+["Fill in the blank: He has been working in this office ___ 2015.","since","for","from","by"],
+["Fill in the blank: He is ___ honest officer.","an","a","the","no article"],
+["Meaning of the idiom 'To break the ice':","To start a conversation in an awkward situation","To destroy something","To feel cold","To become angry"],
+["Choose the correctly spelled word:","Accommodation","Acommodation","Accomodation","Acomodation"],
+["Change to passive voice: 'The clerk wrote the letter.'","The letter was written by the clerk.","The letter is written by the clerk.","The letter has written by the clerk.","The letter was wrote by the clerk."],
+["Phrasal verb 'call off' means:","Cancel","Visit","Postpone","Shout"],
+["Choose the synonym of CANDID:","Frank","Secretive","Rude","Shy"]
+],
+"Pakistan Affairs & General Knowledge":[
+["The Lahore (Pakistan) Resolution was passed on:","23 March 1940","14 August 1947","23 March 1956","11 September 1948"],
+["Who presented the idea of a separate Muslim state in his 1930 Allahabad Address?","Allama Muhammad Iqbal","Liaquat Ali Khan","Chaudhry Rahmat Ali","Sir Syed Ahmad Khan"],
+["Who was the first Prime Minister of Pakistan?","Liaquat Ali Khan","Khawaja Nazimuddin","Huseyn Shaheed Suhrawardy","Chaudhry Muhammad Ali"],
+["The Objectives Resolution was passed in:","March 1949","August 1947","March 1956","April 1973"],
+["Pakistan's first Constitution came into force in:","1956","1947","1962","1973"],
+["The Simla Agreement between Pakistan and India was signed in:","1972","1965","1971","1960"],
+["The Indus Waters Treaty was signed in:","1960","1947","1950","1972"],
+["The highest mountain peak in Pakistan is:","K2","Nanga Parbat","Tirich Mir","Rakaposhi"],
+["The longest river of Pakistan is:","Indus","Jhelum","Ravi","Sutlej"],
+["The largest province of Pakistan by area is:","Balochistan","Punjab","Sindh","Khyber Pakhtunkhwa"],
+["Mohenjo-daro, an ancient Indus Valley site, is located in:","Sindh","Punjab","Balochistan","Khyber Pakhtunkhwa"],
+["The Fourteen Points were presented by Quaid-e-Azam in:","1929","1930","1940","1916"]
+],
+"Constitution of Pakistan & Governance":[
+["Which Article of the 1973 Constitution guarantees the Right to Information?","Article 19A","Article 25A","Article 9","Article 17"],
+["Article 25A of the Constitution deals with:","Right to education","Equality of citizens","Freedom of speech","Right to fair trial"],
+["Article 25 of the Constitution deals with:","Equality of citizens","Right to education","Security of person","Freedom of association"],
+["Under Article 41, the Head of State of Pakistan is the:","President","Prime Minister","Chief Justice","Speaker National Assembly"],
+["The executive authority of the Federation is exercised in the name of the President by the:","Federal Government through the Prime Minister","Chief Justice","Chairman Senate","Governors"],
+["The Senate of Pakistan currently has how many members?","96","104","100","87"],
+["The original jurisdiction of the Supreme Court regarding fundamental rights is under Article:","184","199","175","212"],
+["Public service appointments and the Federal Public Service Commission are covered under Part XII, Chapter 2, which includes Article:","242","90","58","70"],
+["The Auditor-General of Pakistan is appointed under Article:","168","41","91","175"],
+["The Civil Servants Act was enacted in:","1973","1956","1962","1985"]
+],
+"Islamiat":[
+["The first revelation came to the Holy Prophet (PBUH) in the cave of:","Hira","Thawr","Uhud","Safa"],
+["The Hijrah (migration to Madinah) took place in:","622 CE","610 CE","632 CE","570 CE"],
+["The total number of Surahs in the Holy Quran is:","114","110","120","124"],
+["The longest Surah of the Holy Quran is:","Al-Baqarah","Al-Imran","An-Nisa","Al-Kahf"],
+["The first Caliph of Islam was:","Hazrat Abu Bakr (RA)","Hazrat Umar (RA)","Hazrat Uthman (RA)","Hazrat Ali (RA)"],
+["The Battle of Badr took place in:","2 AH","1 AH","3 AH","5 AH"]
+],
+"Everyday Science":[
+["The chemical formula of water is:","H2O","CO2","O2","NaCl"],
+["Deficiency of Vitamin C causes:","Scurvy","Rickets","Night blindness","Beriberi"],
+["The 'powerhouse of the cell' is the:","Mitochondrion","Nucleus","Ribosome","Golgi body"],
+["The SI unit of force is:","Newton","Joule","Pascal","Watt"],
+["The most abundant gas in Earth's atmosphere is:","Nitrogen","Oxygen","Carbon dioxide","Argon"],
+["The pH value of pure water is:","7","1","10","14"],
+["Number of bones in an adult human body:","206","201","212","300"],
+["The universal blood donor group is:","O negative","AB positive","A positive","B negative"]
+],
+"Analytical Ability & Mathematics":[
+["What is 15% of 240?","36","30","32","40"],
+["The average of 10, 20, 30 and 40 is:","25","20","30","35"],
+["Simple interest on Rs. 5,000 at 10% per annum for 3 years:","Rs. 1,500","Rs. 1,000","Rs. 1,650","Rs. 500"],
+["LCM of 12 and 18 is:","36","6","72","216"],
+["HCF of 24 and 36 is:","12","6","24","72"],
+["If 3x + 7 = 22, then x =","5","4","7","15"],
+["Find the next number: 2, 6, 12, 20, ?","30","28","32","24"],
+["An item bought for Rs. 800 is sold for Rs. 1,000. Profit % =","25%","20%","15%","30%"],
+["A can finish a job in 12 days and B in 6 days. Working together they finish it in:","4 days","6 days","9 days","3 days"],
+["Odd one out: Apple, Mango, Potato, Banana","Potato","Apple","Mango","Banana"],
+["Doctor : Hospital :: Teacher : ?","School","Book","Student","Exam"],
+["Pointing to a man, a woman said, 'His mother is the only daughter of my mother.' How is the man related to the woman?","Son","Brother","Nephew","Father"]
+],
+"Computer & IT Skills":[
+["Shortcut key to save a document in MS Word:","Ctrl + S","Ctrl + P","Ctrl + O","Ctrl + N"],
+["Shortcut key to undo the last action:","Ctrl + Z","Ctrl + Y","Ctrl + X","Ctrl + U"],
+["RAM stands for:","Random Access Memory","Read Access Memory","Run Active Memory","Rapid Access Module"],
+["1 byte equals:","8 bits","4 bits","16 bits","10 bits"],
+["Default file extension of an MS Excel 2007+ workbook:",".xlsx",".docx",".pptx",".txt"],
+["Which Excel function adds a range of numbers?","SUM","COUNT","ADD","TOTAL"],
+["Cell A1 in Excel refers to:","Column A, Row 1","Row A, Column 1","First sheet, first cell of the row only","Last cell"],
+["A fraudulent attempt to steal sensitive data through fake emails is called:","Phishing","Spooling","Booting","Caching"],
+["MS Word feature used to send the same letter to many recipients:","Mail Merge","Track Changes","Find and Replace","Header/Footer"],
+["1 Kilobyte (KB) equals:","1024 bytes","1000 bits","100 bytes","1024 bits"]
+],
+"Administration, Office Management & Rules":[
+["Who proposed the 14 Principles of Management?","Henri Fayol","F. W. Taylor","Max Weber","Elton Mayo"],
+["POSDCORB, describing functions of administration, was coined by:","Luther Gulick","Henri Fayol","Peter Drucker","Herbert Simon"],
+["'Unity of command' means:","An employee receives orders from only one superior","All employees get the same pay","One department per employee","Orders are given verbally only"],
+["'Span of control' refers to:","Number of subordinates a manager can effectively supervise","Length of a project","Budget limit","Office working hours"],
+["A Demi-Official (D.O.) letter is:","Addressed personally by name to an officer, for informal/personal attention","A letter to the public via newspaper","A legal notice","A bill of payment"],
+["Official notifications of government appointments/rules are published in the:","Gazette of Pakistan","Annual report","Public notice board only","Hansard"],
+["The fiscal (financial) year of the Government of Pakistan runs:","1 July to 30 June","1 January to 31 December","1 April to 31 March","1 October to 30 September"],
+["The list of items to be discussed at a meeting is called the:","Agenda","Minutes","Quorum","Resolution"],
+["The official record of decisions taken at a meeting is called the:","Minutes","Agenda","Notice","Memorandum"],
+["The minimum number of members required to hold a valid meeting is called:","Quorum","Majority","Agenda","Proxy"],
+["The administrative head of a Ministry/Division is the:","Secretary","Minister","Section Officer","Registrar"],
+["In government offices, the process of recording opinions/observations on a file for decision is called:","Noting","Drafting","Filing","Indexing"],
+["Delegation of authority means:","Assigning responsibility and authority to subordinates","Transferring ownership of the office","Dismissing staff","Preparing the budget"],
+["Under Maslow's hierarchy, the highest need is:","Self-actualization","Safety","Social","Physiological"]
+],
+"Management & Public Administration (MBA/MPA level)":[
+["Management by Objectives (MBO) was popularised by:","Peter Drucker","Henri Fayol","Douglas McGregor","Frederick Herzberg"],
+["'Scientific Management' is associated with:","F. W. Taylor","Max Weber","Elton Mayo","Chester Barnard"],
+["The ideal-type theory of bureaucracy was given by:","Max Weber","Henri Fayol","Luther Gulick","Mary Parker Follett"],
+["Theory X and Theory Y were proposed by:","Douglas McGregor","Abraham Maslow","Victor Vroom","Frederick Taylor"],
+["SWOT analysis stands for:","Strengths, Weaknesses, Opportunities, Threats","Skills, Work, Organisation, Time","Strategy, Wealth, Operations, Targets","Systems, Workflow, Objectives, Tasks"],
+["Herzberg's Two-Factor theory divides factors into:","Hygiene factors and motivators","Needs and wants","Theory X and Y","Intrinsic and extrinsic rewards only"],
+["A leader who makes decisions alone without consulting subordinates follows which style?","Autocratic","Democratic","Laissez-faire","Participative"],
+["Which chart is mainly used for project scheduling and tracking tasks over time?","Gantt chart","Pie chart","Histogram","Organisation chart"],
+["The first function of management is generally considered to be:","Planning","Controlling","Staffing","Directing"],
+["Authority that advises and supports line managers (e.g. HR, legal) is called:","Staff authority","Line authority","Functional dictatorship","Absolute authority"]
+],
+"Human Resource Management":[
+["The process of attracting a pool of suitable candidates for vacant posts is:","Recruitment","Selection","Induction","Appraisal"],
+["A document listing the qualifications and skills required of a job-holder is the:","Job specification","Job description","Job rotation","Job enrichment"],
+["A document stating the duties and responsibilities of a job is the:","Job description","Job specification","Appraisal form","Offer letter"],
+["Performance appraisal using feedback from supervisors, peers, subordinates and self is called:","360-degree appraisal","Ranking method","Checklist method","Forced distribution"],
+["Vroom's theory of motivation is known as:","Expectancy theory","Equity theory","Reinforcement theory","Goal-setting theory"],
+["Adams' theory of motivation is based on:","Equity (fairness)","Expectancy","Hygiene factors","Self-actualization"],
+["Negotiation between employer and trade union on terms of employment is:","Collective bargaining","Arbitration","Lockout","Induction"],
+["The programme introducing new employees to the organisation is called:","Orientation / Induction","Appraisal","Retrenchment","Promotion"],
+["Planning for the replacement of key staff in the future is called:","Succession planning","Job evaluation","Outsourcing","Downsizing"],
+["The systematic study of a job to determine its tasks and requirements is:","Job analysis","Job satisfaction","Job sharing","Job costing"]
+],
+"Finance, Procurement & Business Communication":[
+["The basic accounting equation is:","Assets = Liabilities + Equity","Assets = Liabilities - Equity","Equity = Assets + Liabilities","Profit = Assets + Expenses"],
+["Current ratio is calculated as:","Current assets ÷ Current liabilities","Current liabilities ÷ Current assets","Total assets ÷ Total equity","Net profit ÷ Sales"],
+["Depreciation means:","Allocation of an asset's cost over its useful life","Increase in value of an asset","Sale of an asset","Cash held in hand"],
+["A fund kept for small day-to-day office expenses under a fixed amount is the:","Imprest / petty cash fund","Provident fund","Sinking fund","Reserve fund"],
+["Public procurement by federal government bodies in Pakistan is governed by the:","Public Procurement Rules, 2004 (PPRA)","Companies Act 2017","Income Tax Ordinance only","Contract Act 1872 only"],
+["The most transparent method of procurement is generally:","Open competitive bidding","Direct contracting","Single-source purchase","Verbal quotation"],
+["A written message used for internal communication within an organisation is a:","Memorandum","Tender notice","Invoice","Prospectus"],
+["A formal business letter beginning 'Dear Sir/Madam' ends with:","Yours faithfully","Yours sincerely","Best wishes","Regards, your friend"],
+["Communication flowing from subordinates to superiors is called:","Upward communication","Downward communication","Lateral communication","Grapevine"],
+["The step that completes the communication process is:","Feedback","Encoding","Noise","Channel"]
+]
+};
+const TIME_PER_Q = 60; // seconds per question
+
+let paper=[], cur=0, ans={}, mark={}, deadline=0, tick=null, submitted=false;
+const $=s=>document.querySelector(s), app=$('#app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function home(){
+  if(!me)return loginScreen();
+  const total=Object.values(SECTIONS).reduce((n,s)=>n+s.length,0);
+  app.innerHTML=`<div class="card"><p style="margin:0 0 6px;color:#5b6675">Welcome, <b>${esc(me.name)}</b></p><h2>Assistant Manager (Administration) – SPS-08</h2>
+  <div class="note"><b>Please note:</b> the advertisement (Assistant Manager – Admin, approx. Rs. 154,000, MBA/BBA/MPA/MHRM or equivalent, 1st Div) does not publish a syllabus. The sections here combine general-knowledge and aptitude topics typical of such tests with management, HR, finance and procurement topics matching the required degrees. Treat it as practice, not an official paper.</div>
+  <p>Select sections to practise (${total} questions in the bank, ${TIME_PER_Q}s per question, no negative marking):</p>
+  <div id="secs">${Object.keys(SECTIONS).map((k,i)=>`<label class="c"><input type="checkbox" checked value="${k}"> ${k} <span class="tag">${SECTIONS[k].length} Qs</span></label>`).join('')}</div>
+  <label class="c">Questions per attempt: <select id="qcount" style="padding:6px;border-radius:6px"><option value="25">25 (random)</option><option value="50" selected>50 (random)</option><option value="75">75 (random)</option><option value="0">All selected</option></select> <small style="color:#5b6675">– a fresh random set, in random order, every attempt</small></label>
+  <div class="row"><button onclick="start()">Start Test</button>${me.role==='admin'?'<button class="warn" onclick="adminView()">All candidates\' reports</button>':''}</div></div>${historyCard()}
+  <div class="disc">Unofficial practice portal. Not affiliated with, or endorsed by, the Government of Pakistan or any recruiting organisation.</div>`;
+}
+function start(){
+  const chosen=[...document.querySelectorAll('#secs input:checked')].map(i=>i.value);
+  if(!chosen.length){alert('Select at least one section.');return}
+  let pool=[];
+  chosen.forEach(sec=>SECTIONS[sec].forEach(q=>pool.push({sec,text:q[0],correct:q[1],opts:shuffle(q.slice(1))})));
+  pool=shuffle(pool);
+  const want=parseInt($('#qcount').value,10);
+  paper=want&&want<pool.length?pool.slice(0,want):pool;
+  cur=0;ans={};mark={};submitted=false;
+  deadline=Date.now()+paper.length*TIME_PER_Q*1000;
+  $('#timer').hidden=false;
+  clearInterval(tick);tick=setInterval(updTimer,500);updTimer();
+  render();
+}
+function updTimer(){
+  const left=Math.max(0,Math.round((deadline-Date.now())/1000));
+  const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');
+  $('#timer').textContent=m+':'+s;
+  if(left===0&&!submitted)finish();
+}
+function render(){
+  const q=paper[cur];
+  app.innerHTML=`<div class="card"><div><span class="tag">${q.sec}</span><span class="tag">Q ${cur+1} / ${paper.length}</span></div>
+  <h3>${q.text}</h3>
+  ${q.opts.map((o,i)=>`<div class="opt ${ans[cur]===i?'sel':''}" onclick="pick(${i})">${String.fromCharCode(65+i)}. ${o}</div>`).join('')}
+  <div class="row">
+    <button class="sec" onclick="go(cur-1)" ${cur===0?'disabled':''}>◀ Previous</button>
+    <button class="sec" onclick="go(cur+1)" ${cur===paper.length-1?'disabled':''}>Next ▶</button>
+    <button class="warn" onclick="toggleMark()">${mark[cur]?'Unmark':'Mark for review'}</button>
+    <button class="sec" onclick="clearAns()">Clear answer</button>
+    <button style="margin-left:auto" onclick="confirmSubmit()">Submit Test</button>
+  </div></div>
+  <div class="card"><b>Question palette</b> <small>(green = answered, yellow = marked)</small><div id="pal" style="margin-top:8px">
+  ${paper.map((_,i)=>`<span class="${ans[i]!==undefined?'ans':''} ${mark[i]?'mk':''} ${i===cur?'cur':''}" onclick="go(${i})">${i+1}</span>`).join('')}</div></div>`;
+}
+function pick(i){ans[cur]=i;render()}
+function clearAns(){delete ans[cur];render()}
+function toggleMark(){mark[cur]=!mark[cur];render()}
+function go(i){if(i>=0&&i<paper.length){cur=i;render()}}
+function confirmSubmit(){
+  const un=paper.length-Object.keys(ans).length;
+  if(confirm(un?`${un} question(s) unanswered. Submit anyway?`:'Submit the test?'))finish();
+}
+function finish(){
+  submitted=true;clearInterval(tick);$('#timer').hidden=true;
+  let score=0;const by={};
+  paper.forEach((q,i)=>{
+    by[q.sec]=by[q.sec]||{c:0,w:0,s:0,t:0};by[q.sec].t++;
+    if(ans[i]===undefined)by[q.sec].s++;
+    else if(q.opts[ans[i]]===q.correct){by[q.sec].c++;score++}
+    else by[q.sec].w++;
+  });
+  const pct=Math.round(score/paper.length*100);
+  lastAtt={uid:me.id,name:me.name,date:new Date().toLocaleString(),score,total:paper.length,pct,by};
+  saveAtt(lastAtt);
+  app.innerHTML=`<div class="card rep-head"><div><h2>Candidate Result Report</h2><div>Candidate: <b>${esc(me.name)}</b> (${esc(me.id)})<br>Date: ${esc(lastAtt.date)}<br>Test: Assistant Manager (Administration) SPS-08 – Practice</div></div>
+  <div class="row noprint" style="margin:0"><button onclick="window.print()">Print / Save as PDF</button><button class="sec" onclick="dlReport()">Download CSV</button></div></div>
+  <div class="card" style="text-align:center"><div class="big">${score} /${paper.length}</div>
+  <div>${pct}% — ${pct>=70?'Excellent, keep it up!':pct>=50?'Good, but more practice needed.':'Needs improvement. Review the answers below.'}</div></div>
+  <div class="card"><h3>Section-wise result</h3><table><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>%</th></tr>
+  ${Object.entries(by).map(([k,v])=>`<tr><td>${k}</td><td>${v.c}</td><td>${v.w}</td><td>${v.s}</td><td>${Math.round(v.c/v.t*100)}%</td></tr>`).join('')}</table>
+  <div class="row"><button onclick="home()">New Test</button></div></div>
+  <div class="card"><h3>Answer review</h3>${paper.map((q,i)=>`<div style="margin-bottom:18px"><div><span class="tag">${q.sec}</span><b>Q${i+1}.</b> ${q.text}</div>
+  ${q.opts.map((o,j)=>{let c='';if(o===q.correct)c='ok';else if(ans[i]===j)c='bad';return `<div class="opt ${c}">${String.fromCharCode(65+j)}. ${o}${ans[i]===j?' ← your answer':''}${o===q.correct?' ✔':''}</div>`}).join('')}
+  ${ans[i]===undefined?'<small>Not attempted</small>':''}</div>`).join('')}</div>`;
+  window.scrollTo(0,0);
+}
+/* ---------- Login, users, reports ---------- */
+// NOTE: client-side demo login only (credentials are visible in this file). Not secure for real exams.
+const USERS={
+  candidate:{pw:'Mock@2026',name:'Default Candidate',role:'user'},
+  admin:{pw:'Admin@2026',name:'Administrator',role:'admin'}
+};
+let me=null,lastAtt=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function loadAtt(){try{return JSON.parse(localStorage.getItem('mockAttempts')||'[]')}catch(e){return[]}}
+function saveAtt(a){const l=loadAtt();l.push(a);try{localStorage.setItem('mockAttempts',JSON.stringify(l))}catch(e){}}
+function loginScreen(msg){
+  me=null;clearInterval(tick);$('#timer').hidden=true;$('#userchip').hidden=true;
+  app.innerHTML=`<div class="card login"><div class="top"><svg width="84" height="56" viewBox="0 0 90 60" role="img" aria-label="Flag of Pakistan" style="border-radius:3px;box-shadow:0 0 0 1px #ffffff88,0 2px 6px #0006"><rect width="90" height="60" fill="#01411C"/><rect width="22.5" height="60" fill="#fff"/><circle cx="56" cy="30" r="17" fill="#fff"/><circle cx="61.5" cy="26.5" r="14.2" fill="#01411C"/><polygon points="69.70,14.32 69.46,19.46 74.18,21.50 69.22,22.86 68.74,27.99 65.91,23.69 60.89,24.82 64.11,20.80 61.48,16.37 66.30,18.19" fill="#fff"/></svg>
+  <h2 style="color:#fff;margin:8px 0 2px">Candidate Login</h2><div style="font-size:13px;opacity:.9">Assistant Manager (Administration) SPS-08 – Mock Test</div></div>
+  ${msg?`<div class="err">${esc(msg)}</div>`:''}
+  <form onsubmit="doLogin();return false">
+  <label>Username</label><input id="lu" autocomplete="username" autofocus>
+  <label>Password</label><input id="lp" type="password" autocomplete="current-password">
+  <label>Full name for report (optional)</label><input id="ln" placeholder="e.g. Ahmed Khan">
+  <button style="width:100%;padding:11px" type="submit">Login &amp; Continue</button></form>
+  <div class="hint"><b>Default candidate login</b><br>Username: <code>candidate</code> &nbsp; Password: <code>Mock@2026</code></div>
+  <div style="text-align:center;margin-top:14px;font-size:13px"><a href="#" onclick="adminLoginScreen();return false" style="color:#01411C;font-weight:600">Administrator login →</a></div></div>
+  <div class="disc">Unofficial practice portal. Not affiliated with, or endorsed by, the Government of Pakistan or any recruiting organisation.</div>`;
+}
+function doLogin(){
+  const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value,n=$('#ln').value.trim();
+  if(!USERS[u]||USERS[u].role!=='user'||USERS[u].pw!==p)return loginScreen('Invalid username or password.');
+  me={id:u,name:n||USERS[u].name,role:USERS[u].role};
+  sessionStorage.setItem('mockMe',JSON.stringify(me));updUser();home();
+}
+const COLORS=['#01411C','#0b6b36','#1f6feb','#7b3fe4','#c2410c','#b8860b','#be123c','#0f766e'];
+function pkey(){return me.id+':'+me.name.toLowerCase()}
+function loadProfiles(){try{return JSON.parse(localStorage.getItem('mockProfiles')||'{}')}catch(e){return{}}}
+function applyProfile(){const p=loadProfiles()[pkey()]||{};me.color=p.color||COLORS[(me.name.length+me.id.length)%COLORS.length];me.photo=p.photo||'';}
+function avatar(sz,m){m=m||me;const ini=esc((m.name.trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2)||'?').toUpperCase());
+  return m.photo?`<img class="av" src="${m.photo}" width="${sz}" height="${sz}" alt="avatar">`:`<span class="av" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.4)}px;background:${m.color}">${ini}</span>`;}
+function updUser(){
+  const c=$('#userchip');c.hidden=!me;
+  if(me){applyProfile();c.innerHTML=`<span class="chipbtn" onclick="profileScreen()" title="My profile">${avatar(32)}<span>${esc(me.name)}</span></span><button onclick="logout()">Logout</button>`;}
+}
+function profileScreen(){
+  if(!me)return;if(!$('#timer').hidden){alert('Finish or submit the test before opening your profile.');return}
+  const mine=loadAtt().filter(a=>a.uid===me.id&&a.name.toLowerCase()===me.name.toLowerCase());
+  const best=mine.length?Math.max(...mine.map(a=>a.pct)):0,avg=mine.length?Math.round(mine.reduce((n,a)=>n+a.pct,0)/mine.length):0;
+  app.innerHTML=`<div class="card" style="max-width:560px;margin:0 auto"><h2>My Profile</h2>
+  <div style="text-align:center;margin:10px 0" id="pav">${avatar(110)}</div>
+  <div class="row" style="justify-content:center;margin-top:0"><button class="sec" onclick="document.getElementById('pf').click()">Upload photo</button><button class="sec" onclick="setPhoto('')">Remove photo</button><input type="file" id="pf" accept="image/*" hidden onchange="pickPhoto(this)"></div>
+  <p style="margin:14px 0 6px;font-weight:600;font-size:13px">Avatar colour</p><div class="swatches">${COLORS.map(c=>`<span class="sw ${c===me.color?'on':''}" style="background:${c}" onclick="setColor('${c}')"></span>`).join('')}</div>
+  <label style="font-size:13px;font-weight:600">Display name</label>
+  <input id="pn" value="${esc(me.name)}" style="width:100%;padding:10px;margin:4px 0 12px;border:1px solid #bfc9d3;border-radius:6px;font-size:15px">
+  <div class="stats"><div><b>${mine.length}</b>Attempts</div><div><b>${best}%</b>Best score</div><div><b>${avg}%</b>Average</div></div>
+  <div class="row"><button onclick="saveProfile()">Save profile</button><button class="sec" onclick="${me.role==='admin'?'adminView()':'home()'}">Back</button></div></div>`;
+}
+function saveProf(){const all=loadProfiles();all[pkey()]={color:me.color,photo:me.photo};try{localStorage.setItem('mockProfiles',JSON.stringify(all))}catch(e){}}
+function setColor(c){me.color=c;me.photo=me.photo;saveProf();sessionStorage.setItem('mockMe',JSON.stringify({id:me.id,name:me.name,role:me.role}));updUser();profileScreen()}
+function setPhoto(d){me.photo=d;saveProf();updUser();profileScreen()}
+function pickPhoto(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);setPhoto(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)}
+function saveProfile(){const n=$('#pn').value.trim();if(n&&n!==me.name){const old=loadProfiles()[pkey()];me.name=n;if(old){const all=loadProfiles();all[pkey()]=old;localStorage.setItem('mockProfiles',JSON.stringify(all))}}
+  saveProf();sessionStorage.setItem('mockMe',JSON.stringify({id:me.id,name:me.name,role:me.role}));updUser();profileScreen();}
+function logout(){const adm=me&&me.role==='admin';sessionStorage.removeItem('mockMe');adm?adminLoginScreen():loginScreen()}
+function historyCard(){
+  const l=loadAtt().filter(a=>a.uid===me.id).slice(-5).reverse();
+  if(!l.length)return'';
+  return`<div class="card"><h3>Your previous attempts</h3><table><tr><th>Date</th><th>Score</th><th>%</th></tr>${l.map(a=>`<tr><td>${esc(a.date)}</td><td>${a.score} / ${a.total}</td><td>${a.pct}%</td></tr>`).join('')}</table></div>`;
+}
+function csv(rows){return rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+function dl(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+text],{type:'text/csv'}));a.download=name;a.click()}
+function dlReport(){
+  const a=lastAtt,rows=[['Candidate','Username','Date','Section','Correct','Wrong','Skipped','Percent']];
+  Object.entries(a.by).forEach(([k,v])=>rows.push([a.name,a.uid,a.date,k,v.c,v.w,v.s,Math.round(v.c/v.t*100)+'%']));
+  rows.push([a.name,a.uid,a.date,'TOTAL',a.score,'','',a.pct+'%']);
+  dl('report_'+a.uid+'.csv',csv(rows));
+}
+function adminLoginScreen(msg){
+  me=null;clearInterval(tick);$('#timer').hidden=true;$('#userchip').hidden=true;
+  app.innerHTML=`<div class="card login" style="border-top-color:#c9a227"><div class="top" style="background:linear-gradient(120deg,#12301f,#01411C);border-bottom:3px solid #c9a227"><h2 style="color:#fff;margin:4px 0 2px">Administrator Login</h2><div style="font-size:13px;opacity:.9">Restricted area – candidate reports &amp; rankings</div></div>
+  ${msg?`<div class="err">${esc(msg)}</div>`:''}
+  <form onsubmit="doAdminLogin();return false">
+  <label>Admin username</label><input id="au" autocomplete="username" autofocus>
+  <label>Admin password</label><input id="ap" type="password" autocomplete="current-password">
+  <button class="warn" style="width:100%;padding:11px" type="submit">Login as Administrator</button></form>
+  <div style="text-align:center;margin-top:14px;font-size:13px"><a href="#" onclick="loginScreen();return false" style="color:#01411C;font-weight:600">← Back to candidate login</a></div></div>`;
+}
+function doAdminLogin(){
+  const u=$('#au').value.trim().toLowerCase(),p=$('#ap').value;
+  if(!USERS[u]||USERS[u].role!=='admin'||USERS[u].pw!==p)return adminLoginScreen('Invalid administrator credentials.');
+  me={id:u,name:USERS[u].name,role:'admin'};
+  sessionStorage.setItem('mockMe',JSON.stringify(me));updUser();adminView();
+}
+function ranking(){
+  const g={};
+  loadAtt().forEach(a=>{const k=(a.name||a.uid).toLowerCase();
+    const x=g[k]||(g[k]={name:a.name,uid:a.uid,attempts:0,best:null,sum:0});
+    x.attempts++;x.sum+=a.pct;if(!x.best||a.pct>x.best.pct)x.best=a;});
+  return Object.values(g).sort((p,q)=>q.best.pct-p.best.pct||q.best.score-p.best.score||p.attempts-q.attempts);
+}
+function adminView(){
+  if(!me||me.role!=='admin')return;
+  const att=loadAtt(),rk=ranking();
+  const avg=att.length?Math.round(att.reduce((n,a)=>n+a.pct,0)/att.length):0;
+  app.innerHTML=`<div class="card"><div class="rep-head"><h2 style="margin:0">Administrator – Candidate Reports</h2>
+  <div class="row noprint" style="margin:0"><button class="sec" onclick="home()">Take a test</button><button class="sec" onclick="window.print()">Print</button><button onclick="dlAll()">Download CSV</button></div></div>
+  <p style="font-size:13px;color:#5b6675">Shows attempts saved in this browser only.</p>
+  <div class="stats"><div><b>${rk.length}</b>Candidates</div><div><b>${att.length}</b>Attempts</div><div><b>${avg}%</b>Average score</div><div><b>${rk.length?rk[0].best.pct+'%':'–'}</b>Highest score</div></div>
+  ${rk.length?`<div class="best">★ Best performer: <b>${esc(rk[0].name)}</b> – ${rk[0].best.score} / ${rk[0].best.total} (${rk[0].best.pct}%)</div>`:''}
+  <input id="aq" class="noprint" placeholder="Search candidate name…" oninput="adminFilter()" style="width:100%;padding:10px;margin:10px 0;border:1px solid #bfc9d3;border-radius:6px">
+  <h3>Ranking – best score per candidate</h3><div class="scroll" id="rk"></div>
+  <h3 style="margin-top:20px">All attempts (latest first)</h3><div class="scroll" id="al"></div></div>`;
+  adminFilter();
+}
+function adminFilter(){
+  const q=($('#aq')?$('#aq').value:'').toLowerCase();
+  const rk=ranking().map((r,i)=>({...r,rank:i+1})).filter(r=>r.name.toLowerCase().includes(q));
+  const al=loadAtt().slice().reverse().filter(a=>a.name.toLowerCase().includes(q));
+  const medal=n=>n===1?'🥇':n===2?'🥈':n===3?'🥉':n;
+  $('#rk').innerHTML=rk.length?`<table><thead><tr><th>Rank</th><th>Candidate</th><th>Best score</th><th>Best %</th><th>Attempts</th><th>Average %</th></tr></thead><tbody>${rk.map(r=>`<tr class="${r.rank===1?'top1':''}"><td>${medal(r.rank)}</td><td>${esc(r.name)}</td><td>${r.best.score} / ${r.best.total}</td><td>${r.best.pct}%</td><td>${r.attempts}</td><td>${Math.round(r.sum/r.attempts)}%</td></tr>`).join('')}</tbody></table>`:'<p style="padding:10px">No results.</p>';
+  $('#al').innerHTML=al.length?`<table><thead><tr><th>Candidate</th><th>User</th><th>Date</th><th>Score</th><th>%</th></tr></thead><tbody>${al.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.uid)}</td><td>${esc(a.date)}</td><td>${a.score} / ${a.total}</td><td>${a.pct}%</td></tr>`).join('')}</tbody></table>`:'<p style="padding:10px">No attempts yet.</p>';
+}
+function dlAll(){const rk=ranking();dl('candidate_ranking.csv',csv([['Rank','Candidate','Best score','Total','Best percent','Attempts','Average percent'],...rk.map((r,i)=>[i+1,r.name,r.best.score,r.best.total,r.best.pct+'%',r.attempts,Math.round(r.sum/r.attempts)+'%'])]))}
+function boot(){
+  try{const s=JSON.parse(sessionStorage.getItem('mockMe')||'null');if(s&&USERS[s.id]){me=s;updUser();return me.role==='admin'?adminView():home()}}catch(e){}
+  loginScreen();
+}
+boot();
+</script>
+</body>
+</html>
