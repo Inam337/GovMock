@@ -1,0 +1,140 @@
+// Question bank. Each question: [text, CORRECT answer, wrong1, wrong2, wrong3] (options are shuffled at run time)
+const SECTIONS = {
+"English":[
+["Choose the synonym of ABUNDANT:","Plentiful","Scarce","Rare","Limited"],
+["Choose the antonym of BENEVOLENT:","Malevolent","Generous","Kind","Charitable"],
+["Fill in the blank: Neither of the two candidates ___ present.","was","were","are","have been"],
+["A person who loves mankind and helps others is called a:","Philanthropist","Misanthrope","Egoist","Optimist"],
+["Fill in the blank: She is very good ___ mathematics.","at","in","on","for"],
+["Fill in the blank: He has been working in this office ___ 2015.","since","for","from","by"],
+["Fill in the blank: He is ___ honest officer.","an","a","the","no article"],
+["Meaning of the idiom 'To break the ice':","To start a conversation in an awkward situation","To destroy something","To feel cold","To become angry"],
+["Choose the correctly spelled word:","Accommodation","Acommodation","Accomodation","Acomodation"],
+["Change to passive voice: 'The clerk wrote the letter.'","The letter was written by the clerk.","The letter is written by the clerk.","The letter has written by the clerk.","The letter was wrote by the clerk."],
+["Phrasal verb 'call off' means:","Cancel","Visit","Postpone","Shout"],
+["Choose the synonym of CANDID:","Frank","Secretive","Rude","Shy"]
+],
+"Pakistan Affairs & General Knowledge":[
+["The Lahore (Pakistan) Resolution was passed on:","23 March 1940","14 August 1947","23 March 1956","11 September 1948"],
+["Who presented the idea of a separate Muslim state in his 1930 Allahabad Address?","Allama Muhammad Iqbal","Liaquat Ali Khan","Chaudhry Rahmat Ali","Sir Syed Ahmad Khan"],
+["Who was the first Prime Minister of Pakistan?","Liaquat Ali Khan","Khawaja Nazimuddin","Huseyn Shaheed Suhrawardy","Chaudhry Muhammad Ali"],
+["The Objectives Resolution was passed in:","March 1949","August 1947","March 1956","April 1973"],
+["Pakistan's first Constitution came into force in:","1956","1947","1962","1973"],
+["The Simla Agreement between Pakistan and India was signed in:","1972","1965","1971","1960"],
+["The Indus Waters Treaty was signed in:","1960","1947","1950","1972"],
+["The highest mountain peak in Pakistan is:","K2","Nanga Parbat","Tirich Mir","Rakaposhi"],
+["The longest river of Pakistan is:","Indus","Jhelum","Ravi","Sutlej"],
+["The largest province of Pakistan by area is:","Balochistan","Punjab","Sindh","Khyber Pakhtunkhwa"],
+["Mohenjo-daro, an ancient Indus Valley site, is located in:","Sindh","Punjab","Balochistan","Khyber Pakhtunkhwa"],
+["The Fourteen Points were presented by Quaid-e-Azam in:","1929","1930","1940","1916"]
+],
+"Constitution of Pakistan & Governance":[
+["Which Article of the 1973 Constitution guarantees the Right to Information?","Article 19A","Article 25A","Article 9","Article 17"],
+["Article 25A of the Constitution deals with:","Right to education","Equality of citizens","Freedom of speech","Right to fair trial"],
+["Article 25 of the Constitution deals with:","Equality of citizens","Right to education","Security of person","Freedom of association"],
+["Under Article 41, the Head of State of Pakistan is the:","President","Prime Minister","Chief Justice","Speaker National Assembly"],
+["The executive authority of the Federation is exercised in the name of the President by the:","Federal Government through the Prime Minister","Chief Justice","Chairman Senate","Governors"],
+["The Senate of Pakistan currently has how many members?","96","104","100","87"],
+["The original jurisdiction of the Supreme Court regarding fundamental rights is under Article:","184","199","175","212"],
+["Public service appointments and the Federal Public Service Commission are covered under Part XII, Chapter 2, which includes Article:","242","90","58","70"],
+["The Auditor-General of Pakistan is appointed under Article:","168","41","91","175"],
+["The Civil Servants Act was enacted in:","1973","1956","1962","1985"]
+],
+"Islamiat":[
+["The first revelation came to the Holy Prophet (PBUH) in the cave of:","Hira","Thawr","Uhud","Safa"],
+["The Hijrah (migration to Madinah) took place in:","622 CE","610 CE","632 CE","570 CE"],
+["The total number of Surahs in the Holy Quran is:","114","110","120","124"],
+["The longest Surah of the Holy Quran is:","Al-Baqarah","Al-Imran","An-Nisa","Al-Kahf"],
+["The first Caliph of Islam was:","Hazrat Abu Bakr (RA)","Hazrat Umar (RA)","Hazrat Uthman (RA)","Hazrat Ali (RA)"],
+["The Battle of Badr took place in:","2 AH","1 AH","3 AH","5 AH"]
+],
+"Everyday Science":[
+["The chemical formula of water is:","H2O","CO2","O2","NaCl"],
+["Deficiency of Vitamin C causes:","Scurvy","Rickets","Night blindness","Beriberi"],
+["The 'powerhouse of the cell' is the:","Mitochondrion","Nucleus","Ribosome","Golgi body"],
+["The SI unit of force is:","Newton","Joule","Pascal","Watt"],
+["The most abundant gas in Earth's atmosphere is:","Nitrogen","Oxygen","Carbon dioxide","Argon"],
+["The pH value of pure water is:","7","1","10","14"],
+["Number of bones in an adult human body:","206","201","212","300"],
+["The universal blood donor group is:","O negative","AB positive","A positive","B negative"]
+],
+"Analytical Ability & Mathematics":[
+["What is 15% of 240?","36","30","32","40"],
+["The average of 10, 20, 30 and 40 is:","25","20","30","35"],
+["Simple interest on Rs. 5,000 at 10% per annum for 3 years:","Rs. 1,500","Rs. 1,000","Rs. 1,650","Rs. 500"],
+["LCM of 12 and 18 is:","36","6","72","216"],
+["HCF of 24 and 36 is:","12","6","24","72"],
+["If 3x + 7 = 22, then x =","5","4","7","15"],
+["Find the next number: 2, 6, 12, 20, ?","30","28","32","24"],
+["An item bought for Rs. 800 is sold for Rs. 1,000. Profit % =","25%","20%","15%","30%"],
+["A can finish a job in 12 days and B in 6 days. Working together they finish it in:","4 days","6 days","9 days","3 days"],
+["Odd one out: Apple, Mango, Potato, Banana","Potato","Apple","Mango","Banana"],
+["Doctor : Hospital :: Teacher : ?","School","Book","Student","Exam"],
+["Pointing to a man, a woman said, 'His mother is the only daughter of my mother.' How is the man related to the woman?","Son","Brother","Nephew","Father"]
+],
+"Computer & IT Skills":[
+["Shortcut key to save a document in MS Word:","Ctrl + S","Ctrl + P","Ctrl + O","Ctrl + N"],
+["Shortcut key to undo the last action:","Ctrl + Z","Ctrl + Y","Ctrl + X","Ctrl + U"],
+["RAM stands for:","Random Access Memory","Read Access Memory","Run Active Memory","Rapid Access Module"],
+["1 byte equals:","8 bits","4 bits","16 bits","10 bits"],
+["Default file extension of an MS Excel 2007+ workbook:",".xlsx",".docx",".pptx",".txt"],
+["Which Excel function adds a range of numbers?","SUM","COUNT","ADD","TOTAL"],
+["Cell A1 in Excel refers to:","Column A, Row 1","Row A, Column 1","First sheet, first cell of the row only","Last cell"],
+["A fraudulent attempt to steal sensitive data through fake emails is called:","Phishing","Spooling","Booting","Caching"],
+["MS Word feature used to send the same letter to many recipients:","Mail Merge","Track Changes","Find and Replace","Header/Footer"],
+["1 Kilobyte (KB) equals:","1024 bytes","1000 bits","100 bytes","1024 bits"]
+],
+"Administration, Office Management & Rules":[
+["Who proposed the 14 Principles of Management?","Henri Fayol","F. W. Taylor","Max Weber","Elton Mayo"],
+["POSDCORB, describing functions of administration, was coined by:","Luther Gulick","Henri Fayol","Peter Drucker","Herbert Simon"],
+["'Unity of command' means:","An employee receives orders from only one superior","All employees get the same pay","One department per employee","Orders are given verbally only"],
+["'Span of control' refers to:","Number of subordinates a manager can effectively supervise","Length of a project","Budget limit","Office working hours"],
+["A Demi-Official (D.O.) letter is:","Addressed personally by name to an officer, for informal/personal attention","A letter to the public via newspaper","A legal notice","A bill of payment"],
+["Official notifications of government appointments/rules are published in the:","Gazette of Pakistan","Annual report","Public notice board only","Hansard"],
+["The fiscal (financial) year of the Government of Pakistan runs:","1 July to 30 June","1 January to 31 December","1 April to 31 March","1 October to 30 September"],
+["The list of items to be discussed at a meeting is called the:","Agenda","Minutes","Quorum","Resolution"],
+["The official record of decisions taken at a meeting is called the:","Minutes","Agenda","Notice","Memorandum"],
+["The minimum number of members required to hold a valid meeting is called:","Quorum","Majority","Agenda","Proxy"],
+["The administrative head of a Ministry/Division is the:","Secretary","Minister","Section Officer","Registrar"],
+["In government offices, the process of recording opinions/observations on a file for decision is called:","Noting","Drafting","Filing","Indexing"],
+["Delegation of authority means:","Assigning responsibility and authority to subordinates","Transferring ownership of the office","Dismissing staff","Preparing the budget"],
+["Under Maslow's hierarchy, the highest need is:","Self-actualization","Safety","Social","Physiological"]
+],
+"Management & Public Administration (MBA/MPA level)":[
+["Management by Objectives (MBO) was popularised by:","Peter Drucker","Henri Fayol","Douglas McGregor","Frederick Herzberg"],
+["'Scientific Management' is associated with:","F. W. Taylor","Max Weber","Elton Mayo","Chester Barnard"],
+["The ideal-type theory of bureaucracy was given by:","Max Weber","Henri Fayol","Luther Gulick","Mary Parker Follett"],
+["Theory X and Theory Y were proposed by:","Douglas McGregor","Abraham Maslow","Victor Vroom","Frederick Taylor"],
+["SWOT analysis stands for:","Strengths, Weaknesses, Opportunities, Threats","Skills, Work, Organisation, Time","Strategy, Wealth, Operations, Targets","Systems, Workflow, Objectives, Tasks"],
+["Herzberg's Two-Factor theory divides factors into:","Hygiene factors and motivators","Needs and wants","Theory X and Y","Intrinsic and extrinsic rewards only"],
+["A leader who makes decisions alone without consulting subordinates follows which style?","Autocratic","Democratic","Laissez-faire","Participative"],
+["Which chart is mainly used for project scheduling and tracking tasks over time?","Gantt chart","Pie chart","Histogram","Organisation chart"],
+["The first function of management is generally considered to be:","Planning","Controlling","Staffing","Directing"],
+["Authority that advises and supports line managers (e.g. HR, legal) is called:","Staff authority","Line authority","Functional dictatorship","Absolute authority"]
+],
+"Human Resource Management":[
+["The process of attracting a pool of suitable candidates for vacant posts is:","Recruitment","Selection","Induction","Appraisal"],
+["A document listing the qualifications and skills required of a job-holder is the:","Job specification","Job description","Job rotation","Job enrichment"],
+["A document stating the duties and responsibilities of a job is the:","Job description","Job specification","Appraisal form","Offer letter"],
+["Performance appraisal using feedback from supervisors, peers, subordinates and self is called:","360-degree appraisal","Ranking method","Checklist method","Forced distribution"],
+["Vroom's theory of motivation is known as:","Expectancy theory","Equity theory","Reinforcement theory","Goal-setting theory"],
+["Adams' theory of motivation is based on:","Equity (fairness)","Expectancy","Hygiene factors","Self-actualization"],
+["Negotiation between employer and trade union on terms of employment is:","Collective bargaining","Arbitration","Lockout","Induction"],
+["The programme introducing new employees to the organisation is called:","Orientation / Induction","Appraisal","Retrenchment","Promotion"],
+["Planning for the replacement of key staff in the future is called:","Succession planning","Job evaluation","Outsourcing","Downsizing"],
+["The systematic study of a job to determine its tasks and requirements is:","Job analysis","Job satisfaction","Job sharing","Job costing"]
+],
+"Finance, Procurement & Business Communication":[
+["The basic accounting equation is:","Assets = Liabilities + Equity","Assets = Liabilities - Equity","Equity = Assets + Liabilities","Profit = Assets + Expenses"],
+["Current ratio is calculated as:","Current assets ÷ Current liabilities","Current liabilities ÷ Current assets","Total assets ÷ Total equity","Net profit ÷ Sales"],
+["Depreciation means:","Allocation of an asset's cost over its useful life","Increase in value of an asset","Sale of an asset","Cash held in hand"],
+["A fund kept for small day-to-day office expenses under a fixed amount is the:","Imprest / petty cash fund","Provident fund","Sinking fund","Reserve fund"],
+["Public procurement by federal government bodies in Pakistan is governed by the:","Public Procurement Rules, 2004 (PPRA)","Companies Act 2017","Income Tax Ordinance only","Contract Act 1872 only"],
+["The most transparent method of procurement is generally:","Open competitive bidding","Direct contracting","Single-source purchase","Verbal quotation"],
+["A written message used for internal communication within an organisation is a:","Memorandum","Tender notice","Invoice","Prospectus"],
+["A formal business letter beginning 'Dear Sir/Madam' ends with:","Yours faithfully","Yours sincerely","Best wishes","Regards, your friend"],
+["Communication flowing from subordinates to superiors is called:","Upward communication","Downward communication","Lateral communication","Grapevine"],
+["The step that completes the communication process is:","Feedback","Encoding","Noise","Channel"]
+]
+};
+const TIME_PER_Q = 60; // seconds per question

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Candidate Login – Mock Test Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="common.js"></script>
+<script>
+if (me && me.role === 'user') location.replace('test.html');
+renderHeader();
+function show(msg) {
+  $('#app').innerHTML = `<div class="card login"><div class="top">${flagSVG(84)}
+  <h2 style="color:#fff;margin:8px 0 2px">Candidate Login</h2><div style="font-size:13px;opacity:.9">Assistant Manager (Administration) SPS-08 – Mock Test</div></div>
+  ${msg ? `<div class="err">${esc(msg)}</div>` : ''}
+  <form onsubmit="doLogin();return false">
+  <label>Username</label><input id="lu" autocomplete="username" autofocus>
+  <label>Password</label><input id="lp" type="password" autocomplete="current-password">
+  <label>Full name for report (optional)</label><input id="ln" placeholder="e.g. Ahmed Khan">
+  <button style="width:100%;padding:11px" type="submit">Login &amp; Continue</button></form>
+  <div class="hint"><b>Default candidate login</b><br>Username: <code>candidate</code> &nbsp; Password: <code>Mock@2026</code></div>
+  <div style="text-align:center;margin-top:14px;font-size:13px"><a href="admin-login.html" style="color:#01411C;font-weight:600">Administrator login →</a> &nbsp;·&nbsp; <a href="index.html" style="color:#01411C;font-weight:600">Home</a></div></div>${DISCLAIMER}`;
+}
+function doLogin() {
+  const u = $('#lu').value.trim().toLowerCase(), p = $('#lp').value, n = $('#ln').value.trim();
+  if (!USERS[u] || USERS[u].role !== 'user' || USERS[u].pw !== p) return show('Invalid username or password.');
+  setMe({ id: u, name: n || USERS[u].name, role: 'user' });
+  location.href = 'test.html';
+}
+show();
+</script>
+</body>
+</html>

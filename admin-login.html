@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administrator Login – Mock Test Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="common.js"></script>
+<script>
+if (me && me.role === 'admin') location.replace('admin.html');
+renderHeader();
+function show(msg) {
+  $('#app').innerHTML = `<div class="card login" style="border-top-color:#c9a227"><div class="top" style="background:linear-gradient(120deg,#12301f,#01411C);border-bottom:3px solid #c9a227"><h2 style="color:#fff;margin:4px 0 2px">Administrator Login</h2><div style="font-size:13px;opacity:.9">Restricted area – candidate reports &amp; rankings</div></div>
+  ${msg ? `<div class="err">${esc(msg)}</div>` : ''}
+  <form onsubmit="doAdminLogin();return false">
+  <label>Admin username</label><input id="au" autocomplete="username" autofocus>
+  <label>Admin password</label><input id="ap" type="password" autocomplete="current-password">
+  <button class="warn" style="width:100%;padding:11px" type="submit">Login as Administrator</button></form>
+  <div style="text-align:center;margin-top:14px;font-size:13px"><a href="login.html" style="color:#01411C;font-weight:600">← Candidate login</a> &nbsp;·&nbsp; <a href="index.html" style="color:#01411C;font-weight:600">Home</a></div></div>${DISCLAIMER}`;
+}
+function doAdminLogin() {
+  const u = $('#au').value.trim().toLowerCase(), p = $('#ap').value;
+  if (!USERS[u] || USERS[u].role !== 'admin' || USERS[u].pw !== p) return show('Invalid administrator credentials.');
+  setMe({ id: u, name: USERS[u].name, role: 'admin' });
+  location.href = 'admin.html';
+}
+show();
+</script>
+</body>
+</html>

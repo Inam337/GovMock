@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard – Candidate Reports</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="common.js"></script>
+<script>
+function ranking() {
+  const g = {};
+  loadAtt().forEach(a => {
+    const k = (a.name || a.uid).toLowerCase();
+    const x = g[k] || (g[k] = { name: a.name, uid: a.uid, attempts: 0, best: null, sum: 0 });
+    x.attempts++; x.sum += a.pct; if (!x.best || a.pct > x.best.pct) x.best = a;
+  });
+  return Object.values(g).sort((p, q) => q.best.pct - p.best.pct || q.best.score - p.best.score || p.attempts - q.attempts);
+}
+function adminView() {
+  const att = loadAtt(), rk = ranking();
+  const avg = att.length ? Math.round(att.reduce((n, a) => n + a.pct, 0) / att.length) : 0;
+  $('#app').innerHTML = `<div class="card"><div class="rep-head"><h2 style="margin:0">Administrator – Candidate Reports</h2>
+  <div class="row noprint" style="margin:0"><a class="btn sec sm" href="test.html">Take a test</a><button class="sec" onclick="window.print()">Print</button><button onclick="dlAll()">Download CSV</button></div></div>
+  <p style="font-size:13px;color:#5b6675">Shows attempts saved in this browser only.</p>
+  <div class="stats"><div><b>${rk.length}</b>Candidates</div><div><b>${att.length}</b>Attempts</div><div><b>${avg}%</b>Average score</div><div><b>${rk.length ? rk[0].best.pct + '%' : '–'}</b>Highest score</div></div>
+  ${rk.length ? `<div class="best">★ Best performer: <b>${esc(rk[0].name)}</b> – ${rk[0].best.score} / ${rk[0].best.total} (${rk[0].best.pct}%)</div>` : ''}
+  <input id="aq" class="noprint" placeholder="Search candidate name…" oninput="adminFilter()" style="width:100%;padding:10px;margin:10px 0;border:1px solid #bfc9d3;border-radius:6px">
+  <h3>Ranking – best score per candidate</h3><div class="scroll" id="rk"></div>
+  <h3 style="margin-top:20px">All attempts (latest first)</h3><div class="scroll" id="al"></div></div>`;
+  adminFilter();
+}
+function adminFilter() {
+  const q = ($('#aq') ? $('#aq').value : '').toLowerCase();
+  const rk = ranking().map((r, i) => ({ ...r, rank: i + 1 })).filter(r => r.name.toLowerCase().includes(q));
+  const al = loadAtt().slice().reverse().filter(a => a.name.toLowerCase().includes(q));
+  const medal = n => n === 1 ? '🥇' : n === 2 ? '🥈' : n === 3 ? '🥉' : n;
+  $('#rk').innerHTML = rk.length ? `<table><thead><tr><th>Rank</th><th>Candidate</th><th>Best score</th><th>Best %</th><th>Attempts</th><th>Average %</th></tr></thead><tbody>${rk.map(r => `<tr class="${r.rank === 1 ? 'top1' : ''}"><td>${medal(r.rank)}</td><td>${esc(r.name)}</td><td>${r.best.score} / ${r.best.total}</td><td>${r.best.pct}%</td><td>${r.attempts}</td><td>${Math.round(r.sum / r.attempts)}%</td></tr>`).join('')}</tbody></table>` : '<p style="padding:10px">No results.</p>';
+  $('#al').innerHTML = al.length ? `<table><thead><tr><th>Candidate</th><th>User</th><th>Date</th><th>Score</th><th>%</th></tr></thead><tbody>${al.map(a => `<tr><td>${esc(a.name)}</td><td>${esc(a.uid)}</td><td>${esc(a.date)}</td><td>${a.score} / ${a.total}</td><td>${a.pct}%</td></tr>`).join('')}</tbody></table>` : '<p style="padding:10px">No attempts yet.</p>';
+}
+function dlAll() {
+  const rk = ranking();
+  dl('candidate_ranking.csv', csv([['Rank', 'Candidate', 'Best score', 'Total', 'Best percent', 'Attempts', 'Average percent'], ...rk.map((r, i) => [i + 1, r.name, r.best.score, r.best.total, r.best.pct + '%', r.attempts, Math.round(r.sum / r.attempts) + '%'])]));
+}
+if (requireLogin('admin')) { renderHeader(); adminView(); }
+</script>
+</body>
+</html>

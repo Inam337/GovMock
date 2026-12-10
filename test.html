@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Test – Assistant Manager (Administration) SPS-08</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="common.js"></script>
+<script src="questions.js"></script>
+<script>
+let paper = [], cur = 0, ans = {}, mark = {}, deadline = 0, tick = null, submitted = false, lastAtt = null;
+const app = $('#app');
+
+function setup() {
+  window.inTest = false;
+  const total = Object.values(SECTIONS).reduce((n, s) => n + s.length, 0);
+  app.innerHTML = `<div class="card"><p style="margin:0 0 6px;color:#5b6675">Welcome, <b>${esc(me.name)}</b></p><h2>Assistant Manager (Administration) – SPS-08</h2>
+  <div class="note"><b>Please note:</b> the advertisement (Assistant Manager – Admin, approx. Rs. 154,000, MBA/BBA/MPA/MHRM or equivalent, 1st Div) does not publish a syllabus. The sections here combine general-knowledge and aptitude topics typical of such tests with management, HR, finance and procurement topics matching the required degrees. Treat it as practice, not an official paper.</div>
+  <p>Select sections to practise (${total} questions in the bank, ${TIME_PER_Q}s per question, no negative marking):</p>
+  <div id="secs">${Object.keys(SECTIONS).map(k => `<label class="c"><input type="checkbox" checked value="${esc(k)}"> ${esc(k)} <span class="tag">${SECTIONS[k].length} Qs</span></label>`).join('')}</div>
+  <label class="c">Questions per attempt: <select id="qcount" style="padding:6px;border-radius:6px"><option value="25">25 (random)</option><option value="50" selected>50 (random)</option><option value="75">75 (random)</option><option value="0">All selected</option></select> <small style="color:#5b6675">– a fresh random set, in random order, every attempt</small></label>
+  <div class="row"><button onclick="start()">Start Test</button>${me.role === 'admin' ? '<a class="btn warn" href="admin.html">Admin dashboard</a>' : ''}</div></div>${historyCard()}${DISCLAIMER}`;
+}
+function historyCard() {
+  const l = loadAtt().filter(a => a.uid === me.id && a.name.toLowerCase() === me.name.toLowerCase()).slice(-5).reverse();
+  if (!l.length) return '';
+  return `<div class="card"><h3>Your previous attempts</h3><table><tr><th>Date</th><th>Score</th><th>%</th></tr>${l.map(a => `<tr><td>${esc(a.date)}</td><td>${a.score} / ${a.total}</td><td>${a.pct}%</td></tr>`).join('')}</table></div>`;
+}
+function start() {
+  const chosen = [...document.querySelectorAll('#secs input:checked')].map(i => i.value);
+  if (!chosen.length) { alert('Select at least one section.'); return; }
+  let pool = [];
+  chosen.forEach(sec => SECTIONS[sec].forEach(q => pool.push({ sec, text: q[0], correct: q[1], opts: shuffle(q.slice(1)) })));
+  pool = shuffle(pool);
+  const want = parseInt($('#qcount').value, 10);
+  paper = want && want < pool.length ? pool.slice(0, want) : pool;
+  cur = 0; ans = {}; mark = {}; submitted = false;
+  deadline = Date.now() + paper.length * TIME_PER_Q * 1000;
+  window.inTest = true;
+  $('#timer').hidden = false;
+  clearInterval(tick); tick = setInterval(updTimer, 500); updTimer();
+  render();
+}
+window.addEventListener('beforeunload', e => { if (window.inTest) { e.preventDefault(); e.returnValue = ''; } });
+function updTimer() {
+  const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+  $('#timer').textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+  if (left === 0 && !submitted) finish();
+}
+function render() {
+  const q = paper[cur];
+  app.innerHTML = `<div class="card"><div><span class="tag">${esc(q.sec)}</span><span class="tag">Q ${cur + 1} / ${paper.length}</span></div>
+  <h3>${esc(q.text)}</h3>
+  ${q.opts.map((o, i) => `<div class="opt ${ans[cur] === i ? 'sel' : ''}" onclick="pick(${i})">${String.fromCharCode(65 + i)}. ${esc(o)}</div>`).join('')}
+  <div class="row">
+    <button class="sec" onclick="go(cur-1)" ${cur === 0 ? 'disabled' : ''}>◀ Previous</button>
+    <button class="sec" onclick="go(cur+1)" ${cur === paper.length - 1 ? 'disabled' : ''}>Next ▶</button>
+    <button class="warn" onclick="toggleMark()">${mark[cur] ? 'Unmark' : 'Mark for review'}</button>
+    <button class="sec" onclick="clearAns()">Clear answer</button>
+    <button style="margin-left:auto" onclick="confirmSubmit()">Submit Test</button>
+  </div></div>
+  <div class="card"><b>Question palette</b> <small>(green = answered, yellow = marked)</small><div id="pal" style="margin-top:8px">
+  ${paper.map((_, i) => `<span class="${ans[i] !== undefined ? 'ans' : ''} ${mark[i] ? 'mk' : ''} ${i === cur ? 'cur' : ''}" onclick="go(${i})">${i + 1}</span>`).join('')}</div></div>`;
+}
+function pick(i) { ans[cur] = i; render(); }
+function clearAns() { delete ans[cur]; render(); }
+function toggleMark() { mark[cur] = !mark[cur]; render(); }
+function go(i) { if (i >= 0 && i < paper.length) { cur = i; render(); } }
+function confirmSubmit() {
+  const un = paper.length - Object.keys(ans).length;
+  if (confirm(un ? `${un} question(s) unanswered. Submit anyway?` : 'Submit the test?')) finish();
+}
+function finish() {
+  submitted = true; window.inTest = false; clearInterval(tick); $('#timer').hidden = true;
+  let score = 0; const by = {};
+  paper.forEach((q, i) => {
+    by[q.sec] = by[q.sec] || { c: 0, w: 0, s: 0, t: 0 }; by[q.sec].t++;
+    if (ans[i] === undefined) by[q.sec].s++;
+    else if (q.opts[ans[i]] === q.correct) { by[q.sec].c++; score++; }
+    else by[q.sec].w++;
+  });
+  const pct = Math.round(score / paper.length * 100);
+  lastAtt = { uid: me.id, name: me.name, date: new Date().toLocaleString(), score, total: paper.length, pct, by };
+  saveAtt(lastAtt);
+  app.innerHTML = `<div class="card rep-head"><div><h2>Candidate Result Report</h2><div>Candidate: <b>${esc(me.name)}</b> (${esc(me.id)})<br>Date: ${esc(lastAtt.date)}<br>Test: Assistant Manager (Administration) SPS-08 – Practice</div></div>
+  <div class="row noprint" style="margin:0"><button onclick="window.print()">Print / Save as PDF</button><button class="sec" onclick="dlReport()">Download CSV</button></div></div>
+  <div class="card" style="text-align:center"><div class="big">${score} / ${paper.length}</div>
+  <div>${pct}% — ${pct >= 70 ? 'Excellent, keep it up!' : pct >= 50 ? 'Good, but more practice needed.' : 'Needs improvement. Review the answers below.'}</div></div>
+  <div class="card"><h3>Section-wise result</h3><table><tr><th>Section</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>%</th></tr>
+  ${Object.entries(by).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.c}</td><td>${v.w}</td><td>${v.s}</td><td>${Math.round(v.c / v.t * 100)}%</td></tr>`).join('')}</table>
+  <div class="row noprint"><button onclick="setup()">New Test</button><a class="btn sec" href="index.html">Home</a></div></div>
+  <div class="card"><h3>Answer review</h3>${paper.map((q, i) => `<div style="margin-bottom:18px"><div><span class="tag">${esc(q.sec)}</span><b>Q${i + 1}.</b> ${esc(q.text)}</div>
+  ${q.opts.map((o, j) => { let c = ''; if (o === q.correct) c = 'ok'; else if (ans[i] === j) c = 'bad'; return `<div class="opt ${c}">${String.fromCharCode(65 + j)}. ${esc(o)}${ans[i] === j ? ' ← your answer' : ''}${o === q.correct ? ' ✔' : ''}</div>`; }).join('')}
+  ${ans[i] === undefined ? '<small>Not attempted</small>' : ''}</div>`).join('')}</div>`;
+  window.scrollTo(0, 0);
+}
+function dlReport() {
+  const a = lastAtt, rows = [['Candidate', 'Username', 'Date', 'Section', 'Correct', 'Wrong', 'Skipped', 'Percent']];
+  Object.entries(a.by).forEach(([k, v]) => rows.push([a.name, a.uid, a.date, k, v.c, v.w, v.s, Math.round(v.c / v.t * 100) + '%']));
+  rows.push([a.name, a.uid, a.date, 'TOTAL', a.score, '', '', a.pct + '%']);
+  dl('report_' + a.uid + '.csv', csv(rows));
+}
+if (requireLogin()) { renderHeader(); setup(); }
+</script>
+</body>
+</html>

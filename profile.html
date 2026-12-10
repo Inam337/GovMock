@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Profile – Mock Test Portal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="common.js"></script>
+<script>
+function screen() {
+  const mine = loadAtt().filter(a => a.uid === me.id && a.name.toLowerCase() === me.name.toLowerCase());
+  const best = mine.length ? Math.max(...mine.map(a => a.pct)) : 0, avg = mine.length ? Math.round(mine.reduce((n, a) => n + a.pct, 0) / mine.length) : 0;
+  const back = me.role === 'admin' ? 'admin.html' : 'test.html';
+  $('#app').innerHTML = `<div class="card" style="max-width:560px;margin:0 auto"><h2>My Profile</h2>
+  <div style="text-align:center;margin:10px 0">${avatar(110)}</div>
+  <div class="row" style="justify-content:center;margin-top:0"><button class="sec" onclick="document.getElementById('pf').click()">Upload photo</button><button class="sec" onclick="setPhoto('')">Remove photo</button><input type="file" id="pf" accept="image/*" hidden onchange="pickPhoto(this)"></div>
+  <p style="margin:14px 0 6px;font-weight:600;font-size:13px">Avatar colour</p><div class="swatches">${COLORS.map(c => `<span class="sw ${c === me.color ? 'on' : ''}" style="background:${c}" onclick="setColor('${c}')"></span>`).join('')}</div>
+  <label style="font-size:13px;font-weight:600">Display name</label>
+  <input id="pn" value="${esc(me.name)}" style="width:100%;padding:10px;margin:4px 0 12px;border:1px solid #bfc9d3;border-radius:6px;font-size:15px">
+  <div class="stats"><div><b>${mine.length}</b>Attempts</div><div><b>${best}%</b>Best score</div><div><b>${avg}%</b>Average</div></div>
+  <div class="row"><button onclick="saveProfile()">Save profile</button><a class="btn sec" href="${back}">Back</a></div></div>`;
+}
+function refresh() { saveProf(); setMe(me); document.querySelectorAll('.flagbar,header').forEach(e => e.remove()); renderHeader(); screen(); }
+function setColor(c) { me.color = c; refresh(); }
+function setPhoto(d) { me.photo = d; refresh(); }
+function pickPhoto(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => {
+    const c = document.createElement('canvas'); c.width = c.height = 160;
+    const x = c.getContext('2d'), m = Math.min(im.width, im.height);
+    x.drawImage(im, (im.width - m) / 2, (im.height - m) / 2, m, m, 0, 0, 160, 160);
+    setPhoto(c.toDataURL('image/jpeg', .8)); }; im.src = r.result; };
+  r.readAsDataURL(f);
+}
+function saveProfile() {
+  const n = $('#pn').value.trim();
+  if (n) me.name = n;
+  refresh();
+}
+if (requireLogin()) { renderHeader(); screen(); }
+</script>
+</body>
+</html>

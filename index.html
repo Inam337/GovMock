@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home – Mock Test Portal · Assistant Manager (Administration) SPS-08</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<script src="common.js"></script>
+<script>
+renderHeader();
+const cta = !me
+  ? `<a class="btn" href="login.html">Candidate Login</a><a class="btn warn" href="admin-login.html">Administrator Login</a>`
+  : me.role === 'admin'
+    ? `<a class="btn warn" href="admin.html">Open Admin Dashboard</a><a class="btn" href="test.html">Take a Test</a>`
+    : `<a class="btn" href="test.html">Start / Continue to Test</a><a class="btn sec" href="profile.html">My Profile</a>`;
+$('#app').innerHTML = `
+<section class="hero">
+  ${flagSVG(120)}
+  <h2>Assistant Manager (Administration) – SPS-08</h2>
+  <p>Practice mock-test portal with a 114-question bank across 11 sections. Every attempt draws a fresh random set of questions and gives you an instant result report.</p>
+  <div class="row">${cta}</div>
+  ${me ? `<p style="margin-top:14px;font-size:13px">Signed in as <b>${esc(me.name)}</b></p>` : ''}
+</section>
+
+<div class="grid2">
+  <div class="card"><h3>Post details (from the advertisement)</h3>
+    <table class="kv">
+      <tr><td>Post</td><td>Assistant Manager – Admin</td></tr>
+      <tr><td>Pay</td><td>Rs. 154,000/- approx. (contract basis)</td></tr>
+      <tr><td>Qualification</td><td>MBA / BBA (4 yrs) / MPA / MAS / MSc / MA HRM / MS or equivalent, 1st Div</td></tr>
+      <tr><td>Age limit</td><td>18–35 years (relaxation as per rules)</td></tr>
+      <tr><td>Experience</td><td>Relevant experience preferred</td></tr>
+      <tr><td>Last date</td><td>31 Aug 2026 (closed)</td></tr>
+    </table>
+    <p style="font-size:12px;color:#5b6675">The advertisement publishes no syllabus. Verify details with the official notice.</p>
+  </div>
+  <div class="card"><h3>What you get</h3>
+    <ul class="feat">
+      <li>114 questions in 11 sections: English, Pakistan Affairs, Constitution, Islamiat, Science, Analytical, Computer, Administration, Management, HR, Finance</li>
+      <li>Random question set and random option order every attempt</li>
+      <li>Timed test with question palette and mark-for-review</li>
+      <li>Printable result report with section-wise breakdown</li>
+      <li>Profile with avatar; admin ranking of candidates</li>
+    </ul>
+  </div>
+</div>
+${DISCLAIMER}`;
+</script>
+</body>
+</html>
